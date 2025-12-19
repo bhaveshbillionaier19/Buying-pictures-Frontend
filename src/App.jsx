@@ -2,58 +2,58 @@ import React, { useMemo, useState } from "react";
 import { ShoppingCart, ImageIcon } from "lucide-react";
 import { ethers } from "ethers";
 
-// Placeholder merchant address - replace with your own wallet address
+//  merchant address - i am using my address for testing
 const MERCHANT_ADDRESS = "0x855fAd8bC1343e27B58930a65A56c114Fa65F628";
 
-// Mock image data (unique items)
+//  image data 
 const initialImages = [
   {
     id: 1,
     name: "Golden Hour Mountains",
-    // ETH price as a string for safe handling
-    price: "0.0001",
+    
+    price: "0.0000001",
     url: "https://images.pexels.com/photos/1323550/pexels-photo-1323550.jpeg?auto=compress&cs=tinysrgb&w=800"
   },
   {
     id: 2,
     name: "City Lights",
-    price: "0.00015",
+    price: "0.00000001",
     url: "https://images.pexels.com/photos/220769/pexels-photo-220769.jpeg?auto=compress&cs=tinysrgb&w=800"
   },
   {
     id: 3,
     name: "Forest Pathway",
-    price: "0.00012",
+    price: "0.0000001",
     url: "https://images.pexels.com/photos/572688/pexels-photo-572688.jpeg?auto=compress&cs=tinysrgb&w=800"
   },
   {
     id: 4,
     name: "Desert Dunes",
-    price: "0.0002",
+    price: "0.0000001",
     url: "https://images.pexels.com/photos/248797/pexels-photo-248797.jpeg?auto=compress&cs=tinysrgb&w=800"
   },
   {
     id: 5,
     name: "Ocean Horizon",
-    price: "0.00018",
+    price: "0.00000001",
     url: "https://images.pexels.com/photos/1483053/pexels-photo-1483053.jpeg?auto=compress&cs=tinysrgb&w=800"
   },
   {
     id: 6,
     name: "Snowy Peaks",
-    price: "0.00016",
+    price: "0.00000001",
     url: "https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=800"
   }
 ];
 
 function App() {
-  // Milestone 1: main layout & product display
+  
   const [availableImages, setAvailableImages] = useState(initialImages);
   const [cartItems, setCartItems] = useState([]);
   const [account, setAccount] = useState(null); // Connected user's wallet address
   const [isConnecting, setIsConnecting] = useState(false);
 
-  // Utility: safely sum ETH string prices using wei (BigInt) to avoid float issues
+  
   const cartTotalWei = useMemo(() => {
     if (cartItems.length === 0) return 0n;
 
@@ -62,7 +62,7 @@ function App() {
         const itemWei = ethers.parseEther(item.price);
         return total + itemWei;
       } catch {
-        // In case of malformed price string, skip that item
+        
         return total;
       }
     }, 0n);
@@ -77,7 +77,7 @@ function App() {
   const formatAddress = (addr) =>
     addr ? `${addr.slice(0, 6)}...${addr.slice(-4)}` : "";
 
-  // Milestone 2: connect wallet logic
+  
   const handleConnectWallet = async () => {
     if (typeof window === "undefined" || !window.ethereum) {
       alert("No Ethereum provider found. Please install MetaMask.");
@@ -93,6 +93,7 @@ function App() {
       if (accounts && accounts.length > 0) {
         setAccount(accounts[0]);
       }
+
     } catch (err) {
       console.error("Wallet connection failed:", err);
     } finally {
@@ -100,7 +101,7 @@ function App() {
     }
   };
 
-  // Milestone 2: cart functionality
+  
   const handleBuy = (image) => {
     setCartItems((current) => {
       const alreadyInCart = current.some((item) => item.id === image.id);
@@ -111,7 +112,7 @@ function App() {
     });
   };
 
-  // Milestone 3: Pay with ETH & removal logic
+ 
   const handlePayment = async () => {
     if (cartItems.length === 0) return;
 
@@ -127,13 +128,13 @@ function App() {
     }
 
     try {
-      // 1. Initialize provider
+      
       const provider = new ethers.BrowserProvider(window.ethereum);
 
-      // 2. Get signer
+      
       const signer = await provider.getSigner();
 
-      // 3. Total value in wei (BigInt) from previously parsed cartTotalWei
+      
       if (cartTotalWei === 0n) {
         alert("Cart total is zero.");
         return;
@@ -149,20 +150,20 @@ function App() {
 
       const cartIds = new Set(cartItems.map((item) => item.id));
 
-      // 1. Remove purchased items from availableImages
+      
       setAvailableImages((current) =>
         current.filter((image) => !cartIds.has(image.id))
       );
 
-      // 2. Clear cart
+      
       setCartItems([]);
 
-      // 3. Show confirmation
+      
       alert("Thank you for your purchase!");
     } catch (err) {
       console.error("Payment failed:", err);
 
-      // If user rejects in MetaMask (error code 4001), don't modify cart
+      // If user rejects in MetaMask 
       if (err && (err.code === 4001 || err?.info?.error?.code === 4001)) {
         alert("Transaction rejected in MetaMask.");
         return;
