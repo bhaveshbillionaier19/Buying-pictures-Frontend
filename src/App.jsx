@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import { ShoppingCart, ImageIcon } from "lucide-react";
 import { ethers } from "ethers";
 
-//  merchant address - i am using my address for testing
+//  merchant address
 const MERCHANT_ADDRESS = "0x855fAd8bC1343e27B58930a65A56c114Fa65F628";
 
 //  image data 
@@ -145,7 +145,7 @@ function App() {
         value: cartTotalWei
       });
 
-      // 4. At this point, transaction has been signed and sent.
+      
       console.log("Transaction sent:", tx);
 
       const cartIds = new Set(cartItems.map((item) => item.id));
@@ -184,7 +184,7 @@ function App() {
             </div>
             <div>
               <h1 className="text-xl font-semibold tracking-tight">
-                Picture Store
+                Image Marketplace
               </h1>
               <p className="text-xs text-slate-400">
                 Browse unique images and build your perfect collection.
